@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meet Doctor - Advanced Medical Services</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="glass-nav">
+      <div class="logo"><i class="fas fa-heartbeat"></i> Meet Doctor</div>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#find-doctor">Find a Doctor</a></li>
+        <li><a href="#specialists">Specialists</a></li>
+      </ul>
+      <button class="cta-btn">Book Appointment</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-content">
+        <h1 class="fade-in">
+          Your Health, <br />
+          Our <span class="highlight">Priority</span>
+        </h1>
+        <p class="fade-in delay-1">
+          Experience the future of healthcare. Find the nearest specialist and
+          book an appointment in seconds.
+        </p>
+        <div class="hero-buttons fade-in delay-2">
+          <button class="primary-btn" onclick="scrollToSection('find-doctor')">
+            Find Nearest Doctor
+          </button>
+          <button class="secondary-btn" onclick="scrollToSection('services')">View Services</button>
+        </div>
+        <div class="stats-container fade-in delay-3">
+          <div class="stat-item">
+            <h3>24/7</h3>
+            <p>Support</p>
+          </div>
+          <div class="stat-item">
+            <h3>100+</h3>
+            <p>Specialists</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-container fade-in delay-2">
+        <!-- Image will be inserted here -->
+        <img
+          src="images/hero-doctor.png"
+          alt="Medical Professional"
+          class="hero-img floating"
+        />
+        <div class="floating-card card-1">
+          <i class="fas fa-user-md"></i>
+          <span>Top Rated</span>
+        </div>
+        <div class="floating-card card-2">
+          <i class="fas fa-calendar-check"></i>
+          <span>Easy Booking</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+      <div class="section-header">
+        <h2>Our Medical Services</h2>
+        <p>Comprehensive care for every need</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card" data-tilt>
+          <div class="icon-box">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+          <h3>Cardiology</h3>
+          <p>Expert heart care and diagnostics.</p>
+        </div>
+        <div class="service-card" data-tilt>
+          <div class="icon-box">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3>Neurology</h3>
+          <p>Advanced treatment for neurological disorders.</p>
+        </div>
+        <div class="service-card" data-tilt>
+          <div class="icon-box">
+            <i class="fas fa-baby"></i>
+          </div>
+          <h3>Pediatrics</h3>
+          <p>Specialized care for infants and children.</p>
+        </div>
+        <div class="service-card" data-tilt>
+          <div class="icon-box">
+            <i class="fas fa-tooth"></i>
+          </div>
+          <h3>Dental Care</h3>
+          <p>Complete oral health solutions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Find Doctor Section (Geolocation) -->
+    <section id="find-doctor" class="find-doctor-section">
+      <div class="map-overlay">
+        <div class="search-container glass-panel">
+          <h2>Find Nearest Doctor</h2>
+          <p>Locate specialists near you instantly.</p>
+          <button id="locate-btn" class="locate-btn">
+            <i class="fas fa-location-arrow"></i> Use My Location
+          </button>
+          <div id="location-status" class="status-text"></div>
+
+          <div id="doctors-list" class="doctors-list hidden">
+            <!-- Dynamic doctor cards will appear here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specialists Section -->
+    <section id="specialists" class="specialists-section">
+      <div class="section-header">
+        <h2>Meet Our Specialists</h2>
+      </div>
+        <div class="specialists-carousel">
+            <!-- Existing Doctors -->
+            <div class="specialist-card">
+                <div class="img-wrapper">
+                    <img src="images/doctor-face-1.png" alt="Dr. Smith">
+                </div>
+                <div class="info">
+                    <h3>Dr. Sarah Smith</h3>
+                    <span class="role">Cardiologist</span>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> 4.9
+                    </div>
+                </div>
+                <button class="book-card-btn" onclick="openModal('Dr. Sarah Smith - Cardiologist')">Book Appointment</button>
+            </div>
+            
+            <!-- New Indian Doctors -->
+            <div class="specialist-card">
+                <div class="img-wrapper">
+                    <img src="images/doctor-indian-female.png" alt="Dr. Priya">
+                </div>
+                <div class="info">
+                    <h3>Dr. Priya Sharma</h3>
+                    <span class="role">Dermatologist</span>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> 4.9
+                    </div>
+                </div>
+                <button class="book-card-btn" onclick="openModal('Dr. Priya Sharma - Dermatologist')">Book Appointment</button>
+            </div>
+
+            <div class="specialist-card">
+                <div class="img-wrapper">
+                    <img src="images/doctor-indian-male.png" alt="Dr. Rajesh">
+                </div>
+                <div class="info">
+                    <h3>Dr. Rajesh Kumar</h3>
+                    <span class="role">Orthopedic Surgeon</span>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> 4.8
+                    </div>
+                </div>
+                <button class="book-card-btn" onclick="openModal('Dr. Rajesh Kumar - Orthopedics')">Book Appointment</button>
+            </div>
+
+            <div class="specialist-card">
+                <div class="img-wrapper">
+                    <img src="images/doctor-indian-senior.png" alt="Dr. Amit">
+                </div>
+                <div class="info">
+                    <h3>Dr. Amit Patel</h3>
+                    <span class="role">General Physician</span>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> 5.0
+                    </div>
+                </div>
+                <button class="book-card-btn" onclick="openModal('Dr. Amit Patel - General Physician')">Book Appointment</button>
+            </div>
+
+            <div class="specialist-card">
+                <div class="img-wrapper">
+                    <img src="images/doctor-face-2.png" alt="Dr. Jones">
+                </div>
+                <div class="info">
+                    <h3>Dr. Mike Jones</h3>
+                    <span class="role">Neurologist</span>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> 4.8
+                    </div>
+                </div>
+                <button class="book-card-btn" onclick="openModal('Dr. Mike Jones - Neurologist')">Book Appointment</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-logo">Meet Doctor</div>
+        <p>&copy; 2024 Meet Doctor. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <button class="close-modal">&times;</button>
+            <h2>Book Appointment</h2>
+            <p>Fill in your details to schedule a visit.</p>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label for="patient-name">Full Name</label>
+                    <input type="text" id="patient-name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="doctor-select">Doctor / Service</label>
+                    <input type="text" id="doctor-select" placeholder="General Checkup">
+                </div>
+                <div class="form-group">
+                    <label for="appointment-date">Date</label>
+                    <input type="date" id="appointment-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required placeholder="+1 234 567 8900">
+                </div>
+                <button type="submit" class="submit-btn">Confirm Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
